@@ -2,7 +2,7 @@
 
 [running ssc](https://github.com/devongarde/ssc/wiki/running-ssc)
 
-ssc is a Static Site Checker. It’s an opinionated HTML nit–picker. It’s a command line tool intended for people, like me, who hand code [websites](https://dylanharris.org), to identify issues that should perhaps be addressed. Point it to a directory containing your website’s HTML (or XHTML, or SHTML, etc.), and it will analyse what it sees.
+ssc is a static site checker. It’s an opinionated HTML nit–picker. It’s a command line tool intended for people, like me, who hand code [websites](https://dylanharris.org), to identify issues that should perhaps be addressed. Point it to a directory containing your website’s HTML (or XHTML, or SHTML, etc.), and it will analyse what it sees.
 
 SSC analyses static HTML at source:
 
