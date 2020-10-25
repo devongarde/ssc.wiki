@@ -1,5 +1,3 @@
-## introduction
-
 [building ssc](https://github.com/devongarde/ssc/wiki/building-ssc)
 
 [running ssc](https://github.com/devongarde/ssc/wiki/running-ssc)
