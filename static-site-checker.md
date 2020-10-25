@@ -1,4 +1,4 @@
-## static site checker
+## introduction
 
 [building ssc](https://github.com/devongarde/ssc/wiki/building-ssc)
 
