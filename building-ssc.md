@@ -2,7 +2,7 @@
 
 SSC can be built from the *nix command line or Visual Studio 2019.
 
-The build subdirectory is recipe (a nod to Vernor Vinge) then tea (for builders' tea).
+The build subdirectory is **recipe** (a nod to [Vernor Vinge](https://en.wikipedia.org/wiki/A_Fire_Upon_the_Deep)) then **tea** (for [builders' tea](https://en.wikipedia.org/wiki/Builder%27s_tea)).
 
 #### dependencies
 
@@ -10,19 +10,23 @@ Before you can build SSC, you must install and build the [boost libraries](https
 
 #### win 10 x64
 
-To build from Visual Studio 2019, open ssc.sln, and build the x64 version. You can build the x32 version, but unfortunately, it can only analyse small files (that's a bug). The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/).
+To build from Visual Studio 2019, open **ssc.sln**, and build the x64 version. You can build the x32 version, but unfortunately, it can only analyse small files (that's a bug). The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/).
 
-I've only built and run ssc on windows 10. I see no reason why it wouldn't build and run on other versions of Windows.
+I've only built and run SSC on windows 10. I see no reason why it wouldn't build and run on other versions of Windows.
 
 #### Unix
 
-The ssc is built using cmake, at least version 3.11. If it's not installed on your system, you should be able to grab it using your systems package installer. Then navigate to the build directory, issue the following commands:
+SSC is built using [CMake](https://en.wikipedia.org/wiki/CMake) version 3.11 or better. If it's not installed on your system, you should be able to grab it using your systems package installer. Then navigate to the build directory, issue the following commands:
 
-1. `cmake .`
-1. `make`
-1. `ctest`
-1. `make install`
+```
+cmake .
+make
+ctest
+make install
+```
 
-Currently, the executables are installed in the ssc root directory itself. Soon, I expect to modify the process to install the executable in /opt/local/bin, so long as I'm confident that this directory exists on most unix flavours.
+Note that some systems might require you to run `gmake,` not `make`. CMake will inform you if that's the case.
+
+Currently, the executables are installed in the ssc root directory itself. Soon, I expect to modify the process to install the executable in /opt/local/bin, once I'm confident that this directory exists on most unix flavours.
 
 
