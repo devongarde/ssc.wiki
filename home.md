@@ -28,7 +28,7 @@ It is incomplete. In particular, it does NOT:
 - process scripts, whether Javascript, ASP, PHP, etc.,
 - process styles, except grabbing class names from CSS,
 - process XML or any derivative beyond those noted above,
-- process recent versions of SVG or MathML,
+- process recent versions of SVG,
 - process any version of WhatWG HTML except that from early July 2020, or
 - process XHTML 5.0.
 
@@ -40,6 +40,6 @@ It produces:
 It compares to the following products:
 
 - HTML Tidy can convert between HTML and XHTML, but checks few attributes and spots no broken links;
-- Linkchecker takes orders of magnitude longer to scan a large site, and forgets to mention many broken links found by SSC;
-- various HTML linters that analyse individual files, but not complete sites; &
-- SSC is based on SWLC, which only checks links. 
+- Linkchecker takes orders of magnitude longer to scan a large site, and fails to report many broken links;
+- various HTML linters analyse individual files but not complete sites; &
+- SWLC only checks links, but is the solid foundation for SSC. 
