@@ -1,6 +1,6 @@
 ### Introduction
 
-SSC can be built from the *nix command line or Visual Studio 2019.
+SSC can be built from the *nix command line or Visual Studio 2015/2017/2019.
 
 The build subdirectory is **recipe** (a nod to [Vernor Vinge](https://en.wikipedia.org/wiki/A_Fire_Upon_the_Deep)) then **tea** (for [builders' tea](https://en.wikipedia.org/wiki/Builder%27s_tea)).
 
@@ -15,15 +15,13 @@ Both build systems need some environment variables set up:
 * **SSCPATH** which must point to the SSC root directory (the one containing recipe and the licence info)
 * **BOOST** which must point to the boost directory, the one containing the subdirectories **boost** and **stage** (created once boost is built). This may not be necessary if your systems has the boost libraries installed in the standard place, whatever that is.
 
-#### win 10 x64
+#### windows
 
-To build from Visual Studio 2019, open **ssc.sln**, and build the x64 version. You can build the x32 version, but unfortunately, it can only analyse small files (that's a bug). The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/).
-
-I've only built and run SSC on windows 10. I see no reason why it wouldn't build and run on other versions of Windows.
+To build from Visual Studio, open the appropriate **ssc.sln**, and build. The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/). Note the 32 bit version is unsuitable for large sites. 
 
 #### Unix
 
-SSC is built using [CMake](https://en.wikipedia.org/wiki/CMake) version 3.11 or better. If it's not installed on your system, you should be able to grab it using your systems package installer. Then navigate to the build directory, issue the following commands:
+SSC can be built using [CMake](https://en.wikipedia.org/wiki/CMake) version 3.11 or better. If it's not installed on your system, you should be able to grab it using your systems package installer. You'll also require a C++ 17 compiler, such as a recent version of gcc or clang. Unzip, then issue the following commands in the unzipped directory:
 
 ```
 cmake .
