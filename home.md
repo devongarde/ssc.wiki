@@ -34,8 +34,9 @@ It is incomplete. In particular, it does NOT:
 
 It produces:
 
-- a list of issues it identifies, &
-- site HTML statistics. 
+- a list of issues it identifies,
+- site HTML statistics, &
+- 'repaired' HTML post-SSI processing.
 
 It compares to the following products:
 
