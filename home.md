@@ -12,7 +12,7 @@ SSC analyses static HTML at source:
 - XHTML 1.0 / 1.1 / 2.0, –ish,
 - broken links (requires curl),
 - simple server side includes,
-- schema.org microdata 2.x / 3.x / 4.0 / 5.0 / 6.0 / 7.x / 8.0 / 9.0 / 10.0, &
+- schema.org microdata 2.x / 3.x / 4.0 / 5.0 / 6.0 / 7.x / 8.0 / 9.0 / 10.0 / 11.0, &
 - microformats v1 / v2; 
 
 with opinions on:
