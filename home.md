@@ -41,6 +41,5 @@ It produces:
 It compares to the following products:
 
 - HTML Tidy can convert between HTML and XHTML, but checks few attributes and spots no broken links;
-- Linkchecker takes orders of magnitude longer to scan a large site, and fails to report many broken links;
-- various HTML linters analyse individual files but not complete sites; &
-- SWLC only checks links, but is the solid foundation for SSC. 
+- Linkchecker takes orders of magnitude longer to scan a large site, and fails to report many broken links; &
+- various HTML linters analyse individual files but not complete sites. 
