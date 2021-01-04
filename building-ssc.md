@@ -1,6 +1,6 @@
 ### Introduction
 
-SSC can be built from the *nix command line or Visual Studio 2015/2017/2019.
+SSC can be built from the *nix command line (except macos Big Sur) or Visual Studio 2015/2017/2019.
 
 The build subdirectory is **recipe** (a nod to [Vernor Vinge](https://en.wikipedia.org/wiki/A_Fire_Upon_the_Deep)) then **tea** (for [builders' tea](https://en.wikipedia.org/wiki/Builder%27s_tea)).
 
@@ -33,5 +33,11 @@ make install
 Note that some systems might require you to run `gmake,` not `make`. CMake will inform you if that's the case.
 
 Currently, the executables are installed in the ssc root directory itself. Soon, I expect to modify the process to install the executable in /opt/local/bin, once I'm confident that this directory exists on most unix flavours.
+
+#### Note: Big Sur
+
+ssc does not build on recent versions of Big Sur (tested on Intel). It builds on other versions of macos, and earlier versions of Big Sur. The component boost::filesystem::detail::directory_iterator_construct reveals a conflict between Big Sur's versions of the standard boost libraries and clang 12.0.0.
+
+The current macos executable was built on Mojave.
 
 
