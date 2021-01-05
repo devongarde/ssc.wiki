@@ -12,8 +12,9 @@ Before you can build SSC, you must install and build the [boost libraries](https
 
 Both build systems need some environment variables set up:
 
-* **SSCPATH** which must point to the SSC root directory (the one containing recipe and the licence info)
-* **BOOST** which must point to the boost directory, the one containing the subdirectories **boost** and **stage** (created once boost is built). This may not be necessary if your systems has the boost libraries installed in the standard place, whatever that is.
+* **SSCPATH** to point to the SSC root directory (the one containing recipe and the licence info)
+* **ICU_PATH** to point to the ICU library source root directory (https://icu-project.org/)
+* **BOOST** to point to the boost directory, the one containing the subdirectories **boost** and **stage** (created once boost is built). This may not be necessary if your systems has the boost libraries installed in the standard place, whatever that is.  (https://boost.org/)
 
 #### windows
 
