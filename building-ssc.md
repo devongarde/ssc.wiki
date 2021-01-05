@@ -34,10 +34,4 @@ Note that some systems might require you to run `gmake,` not `make`. CMake will 
 
 Currently, the executables are installed in the ssc root directory itself. Soon, I expect to modify the process to install the executable in /opt/local/bin, once I'm confident that this directory exists on most unix flavours.
 
-#### Note: Big Sur
-
-ssc does not build on recent versions of Big Sur (tested on Intel). It builds on other versions of macos, and earlier versions of Big Sur. The component boost::filesystem::detail::directory_iterator_construct reveals a conflict between Big Sur's versions of the standard boost libraries and clang 12.0.0.
-
-The current macos executable was built on Mojave.
-
 
