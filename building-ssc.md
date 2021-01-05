@@ -1,6 +1,6 @@
 ### Introduction
 
-SSC can be built from the *nix command line (except macos Big Sur) or Visual Studio 2015/2017/2019.
+SSC can be built from the *nix command line or Visual Studio 2015/2017/2019.
 
 The build subdirectory is **recipe** (a nod to [Vernor Vinge](https://en.wikipedia.org/wiki/A_Fire_Upon_the_Deep)) then **tea** (for [builders' tea](https://en.wikipedia.org/wiki/Builder%27s_tea)).
 
