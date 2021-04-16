@@ -35,4 +35,4 @@ Note that some systems might require you to run `gmake,` not `make`. CMake will 
 
 Currently, the executables are installed in the ssc root directory itself. Soon, I expect to modify the process to install the executable in /opt/local/bin, once I'm confident that this directory exists on most unix flavours.
 
-
+SSC is built and tested on 64bit intel/amd editions of MacOS Mojave & Big Sur, Centos 8, Ubuntu 20.10, and OpenBSD 6.8. It may run on other systems, but I've not got the kit to test it out.
