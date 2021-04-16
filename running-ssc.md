@@ -1,6 +1,6 @@
 ### running ssc
 
-To run ssc, install [curl](https://curl.haxx.se/) (if necessary), bring up the command line, change to the install directory, and then try:
+To run SSC, install [curl](https://curl.haxx.se/) (if necessary), bring up the command line, change to the install directory, and then try:
 
 ```
 Windows: ssc
@@ -60,6 +60,11 @@ SSC has a number of switches:
 ```
 
 The -f switch allows ssc to support configuration files, which are useful for applying a particular set of switches consistently.
+
+### Environment
+
+SSC will look for the environment variables SSC_CONFIG for the configuration file (if none is specified on the command line),
+and SSC_ARGS for command line options.
 
 ### simple configuration file
 
