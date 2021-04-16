@@ -6,13 +6,14 @@ ssc is a static site checker. It’s an opinionated HTML nit–picker. It’s a 
 
 SSC analyses static HTML at source:
 
-- HTML tags / 1.0 / + / 2.0 / 3.0 / 3.2 / 4.00 / 4.01 / 5.0 / 5.1 / 5.2 / 5.3 / WhatWG July 2020,
+- HTML tags / 1.0 / + / 2.0 / 3.0 / 3.2 / 4.00 / 4.01 / 5.0 / 5.1 / 5.2 / 5.3
+- WhatWG Living Standard Jul 2007 to April 2021
 - SVG 1.0 / 1.1,
 - MathML 1 / 2 / 3,
-- XHTML 1.0 / 1.1 / 2.0, –ish,
+- XHTML 1.0 / 1.1 / 2.0 / 5.0, –ish,
 - broken links (requires curl),
 - simple server side includes,
-- schema.org microdata 2.x / 3.x / 4.0 / 5.0 / 6.0 / 7.x / 8.0 / 9.0 / 10.0 / 11.0, &
+- schema.org microdata 2.x / 3.x / 4.0 / 5.0 / 6.0 / 7.x / 8.0 / 9.0 / 10.0 / 11.0 / 12.0, &
 - microformats v1 / v2; 
 
 with opinions on:
@@ -28,15 +29,14 @@ It is incomplete. In particular, it does NOT:
 - process scripts, whether Javascript, ASP, PHP, etc.,
 - process styles, except grabbing class names from CSS,
 - process XML or any derivative beyond those noted above,
-- process recent versions of SVG,
-- process any version of WhatWG HTML except that from early July 2020, or
-- process XHTML 5.0.
+- process recent versions of SVG.
 
 It produces:
 
 - a list of issues it identifies,
 - site HTML statistics, &
-- 'repaired' HTML post-SSI processing.
+- 'repaired' HTML post-SSI processing,
+- optionally, microdata, microformat and corpus export.
 
 It compares to the following products:
 
