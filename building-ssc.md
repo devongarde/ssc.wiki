@@ -18,7 +18,7 @@ Both build systems need some environment variables set up:
 
 #### windows
 
-To build from Visual Studio, open the appropriate **ssc.sln**, and build. The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/). Note the 32 bit version is unsuitable for large sites. 
+To build from Visual Studio, open the appropriate **ssc.sln**, and build. The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/). Note the 32 bit version of SSC is unsuitable for large sites. 
 
 #### Unix
 
