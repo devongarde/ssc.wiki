@@ -8,7 +8,7 @@ SSC analyses static HTML at source:
 
 - HTML tags / 1.0 / + / 2.0 / 3.0 / 3.2 / 4.00 / 4.01 / 5.0 / 5.1 / 5.2 / 5.3
 - WhatWG Living Standard Jul 2007 to April 2021
-- SVG 1.0 / 1.1,
+- SVG 1.0 / 1.1 / 1.2 / 2.0 / current,
 - MathML 1 / 2 / 3 / 4 (Dec 2020 draft),
 - XHTML 1.0 / 1.1 / 2.0 / 5.0, –ish,
 - broken links (requires curl),
@@ -28,8 +28,7 @@ It is incomplete. In particular, it does NOT:
 - behave in an even vaguely secure manner: its parser is holier than the famous cow,
 - process scripts, whether Javascript, ASP, PHP, etc.,
 - process styles, except grabbing class names from CSS,
-- process XML or any derivative beyond those noted above,
-- process recent versions of SVG.
+- process XML or any derivative beyond those noted above.
 
 It produces:
 
