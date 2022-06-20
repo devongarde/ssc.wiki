@@ -4,41 +4,35 @@
 
 ssc is a static site checker. It’s an opinionated HTML nit–picker. It’s a command line tool intended for people, like me, who hand code [websites](https://dylanharris.org), to identify issues that should perhaps be addressed. Point it to a directory containing your website’s HTML (or XHTML, or SHTML, etc.), and it will analyse what it sees.
 
-SSC analyses static HTML at source:
-
-- HTML tags / 1.0 / + / 2.0 / 3.0 / 3.2 / 4.00 / 4.01 / 5.0 / 5.1 / 5.2 / 5.3
-- WhatWG Living Standard Jul 2007 to April 2021
-- SVG 1.0 / 1.1 / 1.2 / 2.0 / current,
-- MathML 1 / 2 / 3 / 4 (Dec 2020 draft),
-- XHTML 1.0 / 1.1 / 2.0 / 5.0, –ish,
-- broken links (requires curl),
-- simple server side includes,
-- schema.org microdata 2.x / 3.x / 4.0 / 5.0 / 6.0 / 7.x / 8.0 / 9.0 / 10.0 / 11.0 / 12.0, &
-- microformats v1 / v2; 
+SSC analyses static X/HTML at source:
+- HTML 1.0/+/2.0/3.0/3.2/4.00/4.01/5.0/5.1/5.2/5.3-draft;
+- HTML living standard, Jan 2005 to Apr 2022;
+- SVG 1.0/1.1/1.2 Tiny/1.2 Full/2.0/2.x draft Apr 2021;
+- MathML 1/2/3/4-draft;
+- XHTML 1.0/1.1/2.0/5.x;
+- finds broken links (requires curl);
+- processes server side includes, mostly; &
+- analyses common microdata & RDFa ontologies,
 
 with opinions on:
-
 - standard English where dialect is required,
 - perfectly legal but rather untidy HTML, &
 - abhorrent HTML such as autoplay on video. 
 
-It is incomplete. In particular, it does NOT:
+It does NOT:
+- behave securely: its parser is holier than robin's cow;
+- analyse or understand scripts;
+- analyse or understand styles, beyond nicking class names from CSS; &
+- analyse or understand XML or derivatives except as noted above.
 
-- do what you want or expect, 
-- behave in an even vaguely secure manner: its parser is holier than the famous cow,
-- process scripts, whether Javascript, ASP, PHP, etc.,
-- process styles, except grabbing class names from CSS,
-- process XML or any derivative beyond those noted above.
-
-It produces:
-
-- a list of issues it identifies,
-- site HTML statistics, &
-- 'repaired' HTML post-SSI processing,
-- optionally, microdata, microformat and corpus export.
+It can output:
+- 'repaired' HTML (not XHTML);
+- HTML with resolved Server Side Includes;
+- JSON summaries of microformat and microdata content;
+- website statistical information; &
+- updated website with datafile deduplication.
 
 It compares to the following products:
-
 - HTML Tidy can convert between HTML and XHTML, but checks few attributes and spots no broken links;
 - Linkchecker takes orders of magnitude longer to scan a large site, and fails to report many broken links; &
 - various HTML linters analyse individual files but not complete sites. 
