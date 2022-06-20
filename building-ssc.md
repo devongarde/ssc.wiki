@@ -1,38 +1,76 @@
 ### Introduction
 
-SSC can be built from the *nix command line or Visual Studio 2015/2017/2019.
+SSC can be built from various unii using CMake, or with Visual Studios 2017 / 2019 / 2022 under Windows. I have built & tested it under x64 in selected OSs.
 
 The build subdirectory is **recipe** (a nod to [Vernor Vinge](https://en.wikipedia.org/wiki/A_Fire_Upon_the_Deep)) then **tea** (for [builders' tea](https://en.wikipedia.org/wiki/Builder%27s_tea)).
 
-#### dependencies
+### Libraries
 
-Before you can build SSC, you must install and build the [boost libraries](https://boost.org/). The minimum is version 1.71. You may find you have a copy installed on your system as a matter of course, or by using a common package installed. Alternatively, you can download it from the [boost website](https://boost.org/), and follow the instructions there on how to build it.
+#### common dependencies
+
+You should install boost version 1.75 or better (https://boost.org), a recent version of the ICU libraries (https://icu-project.org/), & Microsoft's GSL library (https://github.com/Microsoft/GSL). Most unii have most available as packages. You can`` build and install them yourself if you prefer.
 
 #### environment variables
 
-Both build systems need some environment variables set up:
+You may need to set these environment variables:
+* BOOST: if you're not using your operating system's packaged flavour of boost, then set BOOST to your boost source root directory (CMake may welcome BOOST_LIBRARYDIR & BOOST_INCLUDEDIR being set appropriately);
+* ICU_ROOT: similarly, if you're not using your operating system's packaged ICU, set ICU_ROOT to your ICU library source root directory;
+* GSL: set it to your GSL root directory.
 
-* **SSCPATH** to point to the SSC root directory (the one containing recipe and the licence info)
-* **ICU_PATH** to point to the ICU library source root directory (https://icu-project.org/)
-* **BOOST** to point to the boost directory, the one containing the subdirectories **boost** and **stage** (created once boost is built). This may not be necessary if your systems has the boost libraries installed in the standard place, whatever that is.  (https://boost.org/)
+#### hunspell
+
+Building SSC under unii, including macos, requires a development installation of hunspell (https://hunspell.github.io/). You may need to set these environment variables:
+* HUNSPELL_INCLUDE to point to the hunspell include directory
+* HUNSPELL_LIB to point to the hunspell library directory
+* HUNSPELL_VERSION, the actual library name (such as "hunspell-1.7.so")
+
+Once you've got them, you can run cmake from the project root directory.
+
+#### winspell
+
+The Windows build, by default, uses the native Windows spellchecker, although, in multilingual contexts, that doesn't work so well, unless you use Windows 11.
+
+### Building
 
 #### windows
 
-To build from Visual Studio, open the appropriate **ssc.sln**, and build. The [community edition of Visual Studio 2019 is a free download](https://visualstudio.microsoft.com/vs/community/). Note the 32 bit version of SSC is unsuitable for large sites. 
+To build from Visual Studio, open the appropriate **ssc.sln**, and build. The [community editions of Visual Studio are free downloads](https://visualstudio.microsoft.com/vs/community/). Only Visual Studios 2017 / 2019 / 2022, 64 bit, have been built & tested, for Windows 8.1 & 10. I have not tested it under Windows 11 using its native ICU.
 
-#### Unix
+#### unii
 
-SSC can be built using [CMake](https://en.wikipedia.org/wiki/CMake) version 3.11 or better. If it's not installed on your system, you should be able to grab it using your systems package installer. You'll also require a C++ 17 compiler, such as a recent version of gcc or clang. Unzip, then issue the following commands in the unzipped directory:
-
-```
-cmake .
-make
-ctest
+SSC can be built using [CMake](https://en.wikipedia.org/wiki/CMake) version 3.12 or better. From the home ssc directory, compile a
+normal release build thus:<BR>
+cmake .<BR>
+make<BR>
+ctest<BR>
 make install
-```
 
-Note that some systems might require you to run `gmake,` not `make`. CMake will inform you if that's the case.
+For a debug build:<BR>
+cmake -DCMAKE_BUILD_TYPE=Debug .<BR>
+make<BR>
+ctest<BR>
+make install
 
-Currently, the executables are installed in the ssc root directory itself. Soon, I expect to modify the process to install the executable in /opt/local/bin, once I'm confident that this directory exists on most unix flavours.
+If everything works correctly, then everything will be built, a series of tests run, with a final result at the very end saying no failures. Having said that, given SSC is pre-alpha, don't be too surprised to see some warnings or some final test errors. Note in particular that complaints about being unable to find or copy files during testing are not of concern, these come from scripts that set up or tear down individual tests, and the standard commands used sometimes complain if they can't find files they're supposed to delete, which is a bit silly given things are already in the desired state.
 
-SSC is built and tested on 64bit intel/amd editions of MacOS Catalina & Big Sur, Centos 8, Ubuntu 20.10, and OpenBSD 6.8. It may run on other systems, but I've not got the kit to test it out.
+The following have been successfully built as x64 amd/intel, although not always under all versions of ssc:
+Linux: Centos 8/9 Streams, Ubuntu Server 20.04/20.10
+OpenBSD: 7.0 / 6.9 / 6.8
+MacOS: Monterey, Big Sur, Catalina, Mojave, High Sierra
+
+Note: Use clang if possible, gcc takes a wee while.
+
+#### Linux
+
+For me, CMake is poor at spotting rather obvious things such as standard boost library distributions under Linux, and doesn't even know which flavour of Linux it's running on, so ssc's CMake configuration presumes that, under Linux, you've built your own boost.
+
+
+#### OpenBSD
+
+I've only tested the amd64 build under 7.0 and 6.9 (and, with older versions of ssc, 6.8).
+
+The versions of boost and cmake supplied in packages usually work.
+
+You will need to increase significantly the available memory setting in login.conf for the build account, if you have not done so already.
+
+Openbsd 6.8 offers hunspell 1.6, so if you use that version, you will need to set the HUNSPELL_VERSION environment variable appropriately.
